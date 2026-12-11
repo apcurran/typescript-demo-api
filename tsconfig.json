@@ -1,22 +1,22 @@
 {
-  "compilerOptions": {
-    // Type-check only: Node runs .ts directly via type stripping
-    "noEmit": true,
+    "compilerOptions": {
+        // Type-check only: Node runs .ts directly via type stripping
+        "noEmit": true,
 
-    "target": "ESNext",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "types": ["node"],
+        "target": "ESNext",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "types": ["node"],
 
-    // Rules that match what Node's type stripping supports
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true,
+        // Rules that match what Node's type stripping supports
+        "allowImportingTsExtensions": true,
+        "erasableSyntaxOnly": true,
+        "verbatimModuleSyntax": true,
 
-    "strict": true,
-    "noImplicitReturns": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
-  },
-  "include": ["src"]
+        "strict": true,
+        "noImplicitReturns": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true
+    },
+    "include": ["src"]
 }
