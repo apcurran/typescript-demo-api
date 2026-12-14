@@ -12,3 +12,7 @@ export type NewUser = Pick<User, "name" | "email">;
 export function findAll(): Promise<User[]> {
     return db.any<User>("SELECT * FROM users ORDER BY id");
 }
+
+export function findById(id: number): Promise<User | null> {
+    return db.oneOrNone<User>("SELECT * FROM users WHERE id = $1", [id]);
+}

@@ -9,3 +9,13 @@ router.get("/", async (_req: Request, res: Response) => {
 
     res.json(data);
 });
+
+router.get("/:id", async (req: Request<{ id: string }>, res: Response) => {
+    const user = await users.findById(Number(req.params.id));
+
+    if (!user) {
+        return res.status(404).json({ error: "User not found" });
+    }
+
+    return res.json(user);
+});
