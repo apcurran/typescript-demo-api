@@ -16,3 +16,16 @@ export function findAll(): Promise<User[]> {
 export function findById(id: number): Promise<User | null> {
     return db.oneOrNone<User>("SELECT * FROM users WHERE id = $1", [id]);
 }
+
+export function create(input: NewUser): Promise<User> {
+    return db.one<User>(
+        `
+            INSERT INTO users
+                (name, email)
+            VALUES
+                ($<name>, $<email>)
+            RETURNING *
+        `,
+        input,
+    );
+}
