@@ -19,3 +19,15 @@ router.get("/:id", async (req: Request<{ id: string }>, res: Response) => {
 
     return res.json(user);
 });
+
+router.post("/", async (req: Request<{}, {}, Partial<NewUser>>, res: Response) => {
+    const { name, email } = req.body ?? {};
+
+    if (!name || !email) {
+        return res.status(400).json({ error: "Name and email are required" });
+    }
+
+    const freshUser = await users.create({ name, email });
+
+    return res.status(201).json(freshUser);
+});
