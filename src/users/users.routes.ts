@@ -31,3 +31,13 @@ router.post("/", async (req: Request<{}, {}, Partial<NewUser>>, res: Response) =
 
     return res.status(201).json(freshUser);
 });
+
+router.delete("/:id", async (req: Request<{ id: string }>, res: Response) => {
+    const deletedCount = await users.remove(Number(req.params.id));
+
+    if (deletedCount === 0) {
+        return res.status(404).json({ error: "User not found" });
+    }
+
+    return res.status(204).end();
+});
