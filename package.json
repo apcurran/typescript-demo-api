@@ -9,6 +9,7 @@
     "scripts": {
         "dev": "node --env-file=.env --watch src/server.ts",
         "start": "node --env-file=.env src/server.ts",
+        "seed": "node --env-file=.env src/seed.ts",
         "typecheck": "tsc",
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
