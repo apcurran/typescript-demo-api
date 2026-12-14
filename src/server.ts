@@ -14,11 +14,11 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
         return res.status(409).json({ error: "Email already exists" });
     }
 
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
 });
 
 const port = Number(process.env.PORT ?? 5000);
-const server = app.listen(port, () => console.log(`Server listening on port, ${port}`));
+const server = app.listen(port, () => console.log(`Server listening on port ${port}`));
 
 process.on("SIGTERM", () => {
     server.close(() => pgp.end()); // close DB connection pool
