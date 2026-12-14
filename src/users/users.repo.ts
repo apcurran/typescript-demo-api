@@ -29,3 +29,7 @@ export function create(input: NewUser): Promise<User> {
         input,
     );
 }
+
+export function remove(id: number): Promise<number> {
+    return db.result("DELETE FROM users WHERE id = $1", [id], (r) => r.rowCount);
+}
