@@ -1,4 +1,4 @@
-import { db } from "../db.ts";
+import { db, pgp } from "../db.ts";
 // input types come from Zod schemas
 import type { NewUser, UserUpdate } from "./users.schema.ts";
 
@@ -28,6 +28,20 @@ export function create(input: NewUser): Promise<User> {
         `,
         input,
     );
+}
+
+export function update(id: number, changes: UserUpdate): Promise<User | null> {
+    const columns = Object.keys(changes);
+    // schema requires at least one field (safety net)
+    if (columns.length === 0) {
+        return findById(id);
+    }
+
+    const query =
+        pgp.helpers.update(changes, columns, "users") +
+        pgp.as.format(" WHERE id = $1 RETURNING *", [id]);
+
+    return db.oneOrNone<User>(query);
 }
 
 export function remove(id: number): Promise<number> {
