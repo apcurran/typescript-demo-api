@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import * as users from "./users.repo.ts";
-import type { NewUser } from "./users.repo.ts";
+import type { NewUser } from "./users.schema.ts";
 
 export const router = Router();
 

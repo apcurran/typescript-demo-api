@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 import { db, pgp } from "./db.ts";
-import type { NewUser } from "./users/users.repo.ts";
+import type { NewUser } from "./users/users.schema.ts";
 
 const SEED_COUNT = 5;
 
