@@ -1,4 +1,6 @@
 import { db } from "../db.ts";
+// input types come from Zod schemas
+import type { NewUser, UserUpdate } from "./users.schema.ts";
 
 export type User = {
     id: number;
@@ -6,8 +8,6 @@ export type User = {
     email: string;
     created_at: Date;
 };
-
-export type NewUser = Pick<User, "name" | "email">;
 
 export function findAll(): Promise<User[]> {
     return db.any<User>("SELECT * FROM users ORDER BY id");
