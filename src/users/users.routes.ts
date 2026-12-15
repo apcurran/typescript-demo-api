@@ -28,9 +28,25 @@ router.post("/", async (req, res) => {
     return res.status(201).json(freshUser);
 });
 
+router.patch("/:id", async (req, res) => {
+    const { id } = UserIdParamsSchema.parse(req.params);
+    const changes = UserUpdateSchema.parse(req.body);
+    const user = await users.update(id, changes);
+
+    if (!user) {
+        return res.status(404).json({ error: "User not found" });
+    }
+
+    return res.json(user);
+});
+
 router.delete("/:id", async (req, res) => {
     const { id } = UserIdParamsSchema.parse(req.params);
-    const deleted = await users.remove(id);
+    const deletedCount = await users.remove(id);
 
-    return res.status(deleted ? 204 : 404).end();
+    if (deletedCount === 0) {
+        return res.status(404).json({ error: "User not found" });
+    }
+
+    return res.status(204).end();
 });
